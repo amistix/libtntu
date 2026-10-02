@@ -1,5 +1,6 @@
-#include "api.h"
+#include "tntu/api.h"
 #include <iostream>
+#include <cpr/cpr.h>
 
 namespace tntu {
     api::api(token t) : token_(t) { 

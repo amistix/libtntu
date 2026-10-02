@@ -1,15 +1,9 @@
-#include <cpr/cpr.h>
-#include "api.h"
+#include <tntu/api.h>
 
-int main(int argc, char** argv) {
-    cpr::Response r = cpr::Get(cpr::Url{"https://api.github.com/repos/whoshuu/cpr/contributors"},
-                      cpr::Authentication{"user", "pass", cpr::AuthMode::BASIC},
-                      cpr::Parameters{{"anon", "true"}, {"key", "value"}});
-    
-
+int main() {
     tntu::token token {
-        .name = "NAME",
-        .password = "PASSWORD"
+        "NAME",
+        "PASSWORD"
     };
     tntu::api api(token);
     return 0;
