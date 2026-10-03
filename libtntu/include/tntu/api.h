@@ -1,3 +1,4 @@
+#include <cpr/cpr.h>
 #include <string>
 
 namespace tntu {
@@ -14,6 +15,7 @@ namespace tntu {
 
     private:
         const token token_;
+        cpr::Session session_;
 
         int login();
         int logout();

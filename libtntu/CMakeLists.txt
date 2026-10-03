@@ -13,4 +13,4 @@ target_include_directories(libtntu
 
 add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/third_party/cpr)
 
-target_link_libraries(libtntu PRIVATE cpr::cpr)
+target_link_libraries(libtntu PUBLIC cpr::cpr)
