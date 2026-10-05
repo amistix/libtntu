@@ -3,6 +3,7 @@ project(libtntu)
 
 add_library(libtntu
     ${CMAKE_CURRENT_SOURCE_DIR}/src/api.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/http_client.cpp
 )
 
 target_include_directories(libtntu

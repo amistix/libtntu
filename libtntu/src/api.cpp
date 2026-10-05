@@ -1,9 +1,11 @@
 #include "tntu/api.h"
+#include "tntu/http/http_request.h"
+#include "tntu/http/http_response.h"
 #include <iostream>
-#include <cpr/cpr.h>
+#include <format>
 
 namespace tntu {
-    api::api(token t) : token_(t) { 
+    api::api(token t) : token_(t), http_client_("https://dl.tntu.edu.ua") { 
         login();
     }
 
@@ -12,32 +14,54 @@ namespace tntu {
     }
 
     int api::login() {
-        cpr::Payload payload{
-            {"form_login_action", "true"},
-            {"form_course_id", "0"},
-            {"form_password_hidden", ""},
-            {"form_hash_password", ""},
-            {"form_password_ldap", ""},
-            {"form_login", token_.name},
-            {"form_password", token_.password},
-            {"submit", "Login"}
-        };
         std::cout << "Logged in!" << std::endl;
-        session_.SetUrl(cpr::Url{"https://dl.tntu.edu.ua/login.php"});
-        session_.Get();
-        session_.SetPayload(payload);
-        session_.Post();
-        session_.SetUrl(cpr::Url{"https://dl.tntu.edu.ua/index.php"});
-        cpr::Response response = session_.Get();
-        std::cout << response.text << std::endl;
+
+        http_request req = {
+            .method = http_method::get,
+            .path = "/login.php",
+            .body = ""
+        };
+
+        http_client_.send(req);
+
+        req.method = http_method::post;
+        req.body = std::format(
+            "form_login_action=true&"
+            "form_course_id=0&"
+            "form_password_hidden=&"
+            "form_hash_password=&"
+            "form_password_ldap=&"
+            "form_login={}&"
+            "form_password={}&"
+            "submit=Login",
+            token_.name,
+            token_.password
+        );
+
+        http_client_.send(req);
+
+        req = {
+            .method = http_method::get,
+            .path = "/index.php",
+            .body = ""
+        };
+
+        http_response response = http_client_.send(req);
+        std::cout << response.body << std::endl;
         return 0;
     }
 
     int api::logout() {
-        session_.SetUrl(cpr::Url{"https://dl.tntu.edu.ua/logout.php"});
-        session_.Get();
-        session_.SetUrl(cpr::Url{"https://dl.tntu.edu.ua/index.php"});
-        session_.Get();
+        http_request req = {
+            .method = http_method::get,
+            .path = "/logout.php",
+            .body = ""
+        };
+        http_client_.send(req);
+
+        req.path="/index.php";
+        http_client_.send(req);
+
         std::cout << "Logged out!" << std::endl;
         return 0;
     }

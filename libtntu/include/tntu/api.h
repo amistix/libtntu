@@ -1,5 +1,6 @@
-#include <cpr/cpr.h>
+#pragma once
 #include <string>
+#include "tntu/http/http_client.h"
 
 namespace tntu {
 
@@ -15,7 +16,7 @@ namespace tntu {
 
     private:
         const token token_;
-        cpr::Session session_;
+        http_client http_client_;
 
         int login();
         int logout();
