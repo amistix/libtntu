@@ -14,8 +14,6 @@ namespace tntu {
     }
 
     int api::login() {
-        std::cout << "Logged in!" << std::endl;
-
         http_request req = {
             .method = http_method::get,
             .path = "/login.php",
@@ -24,19 +22,22 @@ namespace tntu {
 
         http_client_.send(req);
 
-        req.method = http_method::post;
-        req.body = std::format(
-            "form_login_action=true&"
-            "form_course_id=0&"
-            "form_password_hidden=&"
-            "form_hash_password=&"
-            "form_password_ldap=&"
-            "form_login={}&"
-            "form_password={}&"
-            "submit=Login",
-            token_.name,
-            token_.password
-        );
+        req = {
+            .method = http_method::post,
+            .path = "/login.php",
+            .body = std::format(
+                "form_login_action=true&"
+                "form_course_id=0&"
+                "form_password_hidden=&"
+                "form_hash_password=&"
+                "form_password_ldap=&"
+                "form_login={}&"
+                "form_password={}&"
+                "submit=Login",
+                token_.name,
+                token_.password
+            )
+        };
 
         http_client_.send(req);
 
@@ -62,7 +63,6 @@ namespace tntu {
         req.path="/index.php";
         http_client_.send(req);
 
-        std::cout << "Logged out!" << std::endl;
         return 0;
     }
 }
