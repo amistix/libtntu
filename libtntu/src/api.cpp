@@ -5,13 +5,10 @@
 #include <format>
 
 namespace tntu {
-    api::api(token t) : token_(t), http_client_("https://dl.tntu.edu.ua") { 
-        login();
-    }
+    api::api(credentials cr) 
+        : credentials_(cr), http_client_("https://dl.tntu.edu.ua") {}
 
-    api::~api() {
-        logout();
-    }
+    api::~api() = default;
 
     int api::login() {
         http_request req = {
@@ -34,8 +31,8 @@ namespace tntu {
                 "form_login={}&"
                 "form_password={}&"
                 "submit=Login",
-                token_.name,
-                token_.password
+                credentials_.name,
+                credentials_.password
             )
         };
 

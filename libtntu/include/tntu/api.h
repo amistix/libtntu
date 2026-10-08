@@ -3,22 +3,20 @@
 #include "tntu/http/http_client.h"
 
 namespace tntu {
-
-    struct token {
+    struct credentials {
         std::string name;
         std::string password;
     };
 
     class api {
     public:
-        api(token t);
+        api(credentials cr);
         ~api();
-
-    private:
-        const token token_;
-        http_client http_client_;
 
         int login();
         int logout();
+    private:
+        const credentials credentials_;
+        http_client http_client_;
     };
 }

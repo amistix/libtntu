@@ -12,11 +12,15 @@ int main() {
         return 1;
     }
 
-    tntu::token token {
+    tntu::credentials creds {
         .name = username,
         .password = password
     };
 
-    tntu::api api(token);
+    tntu::api api(creds);
+
+    api.login();
+    api.logout();
+
     return 0;
 }
