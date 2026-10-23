@@ -1,38 +1,17 @@
 #include "tntu/api.h"
+#include "tntu/auth.h"
 #include "tntu/http/http_request.h"
 #include "tntu/http/http_response.h"
 #include <iostream>
-#include <format>
 
 namespace tntu {
     api::api(credentials cr) 
-        : credentials_(cr) {}
+        : auth_api_(cr, http_client_) {}
 
     api::~api() = default;
 
     int api::login() {
-        http_client_.send({
-            .method = http_method::get,
-            .path = "/login.php",
-            .body = ""
-        });
-
-        http_client_.send({
-            .method = http_method::post,
-            .path = "/login.php",
-            .body = std::format(
-                "form_login_action=true&"
-                "form_course_id=0&"
-                "form_password_hidden=&"
-                "form_hash_password=&"
-                "form_password_ldap=&"
-                "form_login={}&"
-                "form_password={}&"
-                "submit=Login",
-                credentials_.name,
-                credentials_.password
-            )
-        });
+        auth_api_.login();
 
         auto response = http_client_.send({
             .method = http_method::get,
@@ -44,17 +23,7 @@ namespace tntu {
     }
 
     int api::logout() {
-        http_client_.send({
-            .method = http_method::get,
-            .path = "/logout.php",
-            .body = ""
-        });
-
-        http_client_.send({
-            .method = http_method::get,
-            .path = "/index.php",
-            .body = ""
-        });
+        auth_api_.logout();
         return 0;
     }
 }
