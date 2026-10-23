@@ -6,20 +6,18 @@
 
 namespace tntu {
     api::api(credentials cr) 
-        : credentials_(cr), http_client_("https://dl.tntu.edu.ua") {}
+        : credentials_(cr) {}
 
     api::~api() = default;
 
     int api::login() {
-        http_request req = {
+        http_client_.send({
             .method = http_method::get,
             .path = "/login.php",
             .body = ""
-        };
+        });
 
-        http_client_.send(req);
-
-        req = {
+        http_client_.send({
             .method = http_method::post,
             .path = "/login.php",
             .body = std::format(
@@ -34,32 +32,29 @@ namespace tntu {
                 credentials_.name,
                 credentials_.password
             )
-        };
+        });
 
-        http_client_.send(req);
-
-        req = {
+        auto response = http_client_.send({
             .method = http_method::get,
             .path = "/index.php",
             .body = ""
-        };
-
-        http_response response = http_client_.send(req);
+        });
         std::cout << response.body << std::endl;
         return 0;
     }
 
     int api::logout() {
-        http_request req = {
+        http_client_.send({
             .method = http_method::get,
             .path = "/logout.php",
             .body = ""
-        };
-        http_client_.send(req);
+        });
 
-        req.path="/index.php";
-        http_client_.send(req);
-
+        http_client_.send({
+            .method = http_method::get,
+            .path = "/index.php",
+            .body = ""
+        });
         return 0;
     }
 }

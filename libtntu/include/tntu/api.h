@@ -17,6 +17,6 @@ namespace tntu {
         int logout();
     private:
         const credentials credentials_;
-        http_client http_client_;
+        http_client http_client_{"https://dl.tntu.edu.ua"};
     };
 }
