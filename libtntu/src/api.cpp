@@ -33,7 +33,10 @@ namespace tntu {
             .path = "/index.php",
             .body = ""
         });
-        std::cout << response.body << std::endl;
+
+        if(response.status_code == 200)
+            std::cout << "Logged successfully!" << std::endl;
+
         return 0;
     }
 

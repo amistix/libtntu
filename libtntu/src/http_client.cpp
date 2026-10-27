@@ -1,7 +1,6 @@
 #include "tntu/http/http_client.h"
 #include "cpr/cprtypes.h"
 #include "tntu/http/http_response.h"
-#include <iostream>
 #include <string>
 
 namespace tntu {
