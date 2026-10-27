@@ -14,5 +14,7 @@ target_include_directories(libtntu
 )
 
 add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/third_party/cpr)
+add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/third_party/HtmlParser)
 
+target_link_libraries(libtntu PRIVATE HtmlParser::HtmlParser)
 target_link_libraries(libtntu PRIVATE cpr::cpr)
