@@ -1,9 +1,11 @@
-#include "tntu/auth.h"
-#include "tntu/auth_status.h"
-#include "tntu/http/http_request.h"
-#include "tntu/http/http_response.h"
 #include <format>
 #include <string>
+
+#include "tntu/auth.h"
+#include "tntu/auth_status.h"
+
+#include "tntu/http/http_request.h"
+#include "tntu/http/http_response.h"
 
 namespace tntu {
     auth::auth(credentials cr, http_client& client) 
@@ -62,17 +64,15 @@ namespace tntu {
     }
 
     auth_status auth::logout() {
-        http_client_.send({
+        auto response = http_client_.send({
             .method = http_method::get,
             .path = "/logout.php",
             .body = ""
         });
 
-        http_client_.send({
-            .method = http_method::get,
-            .path = "/index.php",
-            .body = ""
-        });
+        if (response.status_code != 200)
+            return auth_status::unknown_error;
+
         return auth_status::success;
     }
 }

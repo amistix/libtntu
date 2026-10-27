@@ -1,8 +1,9 @@
 #pragma once
-#include "http_request.h"
-#include "http_response.h"
 #include <memory>
 #include <string>
+
+#include "http_request.h"
+#include "http_response.h"
 
 namespace tntu {
 
