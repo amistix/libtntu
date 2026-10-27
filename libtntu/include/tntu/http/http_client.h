@@ -12,6 +12,7 @@ namespace tntu {
         ~http_client() = default;
 
         http_response send(const http_request& request);
+        void set_redirect(bool enabled);
 
     private:
         std::string base_url_;
