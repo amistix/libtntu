@@ -35,8 +35,7 @@ namespace tntu {
 
         auto response = http_client_.send({
             .method = http_method::get,
-            .path = "/index.php",
-            .body = ""
+            .path = "/index.php"
         });
 
         if(response.status_code == 200)

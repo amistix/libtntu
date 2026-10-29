@@ -5,6 +5,7 @@
 #include <cpr/cprtypes.h>
 
 #include "tntu/http/http_client.h"
+#include "cpr/payload.h"
 #include "tntu/http/http_response.h"
 
 namespace tntu {
@@ -32,9 +33,15 @@ namespace tntu {
         pimpl->session_.SetUrl(
             cpr::Url{pimpl->base_url_ + request.path}
         );
-        pimpl->session_.SetBody(
-            cpr::Body{request.body}
-        );
+
+        if (!request.form.empty()) {
+            cpr::Payload payload{};
+
+            for (const auto& [key, value] : request.form) {
+                payload.Add(cpr::Pair{key, value});
+            }
+            pimpl->session_.SetPayload(payload);
+        }
 
         cpr::Response response;
         switch (request.method) {

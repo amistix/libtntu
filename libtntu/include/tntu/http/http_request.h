@@ -1,5 +1,7 @@
 #pragma once
 #include <string>
+#include <utility>
+#include <vector>
 
 namespace tntu {
     enum class http_method {
@@ -14,7 +16,7 @@ namespace tntu {
         http_method method;
         std::string path;
 
-        std::string body;
+        std::vector<std::pair<std::string, std::string>> form;
     };
 
 }

@@ -1,4 +1,3 @@
-#include <format>
 #include <string>
 
 #include "tntu/auth.h"
@@ -18,25 +17,22 @@ namespace tntu {
 
         http_client_.send({
             .method = http_method::get,
-            .path = "/login.php",
-            .body = ""
+            .path = "/login.php"
         });
 
         http_response response = http_client_.send({
             .method = http_method::post,
             .path = "/login.php",
-            .body = std::format(
-                "form_login_action=true&"
-                "form_course_id=0&"
-                "form_password_hidden=&"
-                "form_hash_password=&"
-                "form_password_ldap=&"
-                "form_login={}&"
-                "form_password={}&"
-                "submit=Login",
-                credentials_.name,
-                credentials_.password
-            )
+            .form = {
+                {"form_login_action","true"},
+                {"form_course_id","0"},
+                {"form_password_hidden",""},
+                {"form_hash_password",""},
+                {"form_password_ldap",""},
+                {"form_login",credentials_.name},
+                {"form_password",credentials_.password},
+                {"submit","Login"}
+            }
         });
 
 
@@ -55,8 +51,7 @@ namespace tntu {
 
         http_client_.send({
             .method = http_method::get,
-            .path = "/bounce.php?course=0.php",
-            .body = ""
+            .path = "/bounce.php?course=0.php"
         });
 
         return auth_status::success;
@@ -66,8 +61,7 @@ namespace tntu {
     auth_status auth::logout() {
         auto response = http_client_.send({
             .method = http_method::get,
-            .path = "/logout.php",
-            .body = ""
+            .path = "/logout.php"
         });
 
         if (response.status_code != 200)
