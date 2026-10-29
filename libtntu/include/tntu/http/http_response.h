@@ -3,7 +3,10 @@
 #include <map>
 
 namespace tntu {
-    using http_header = std::map<std::string, std::string>;
+    struct case_insensitive_compare {
+        bool operator()(const std::string& a, const std::string& b) const noexcept;
+    };
+    using http_header = std::map<std::string, std::string, case_insensitive_compare>;
 
     struct http_response {
         int status_code;

@@ -5,6 +5,7 @@ add_library(libtntu
     ${CMAKE_CURRENT_SOURCE_DIR}/src/api.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/auth.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/http_client.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/http_response.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/html_node.cpp
 )
 
