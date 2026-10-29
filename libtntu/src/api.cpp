@@ -8,6 +8,8 @@
 #include "tntu/http/http_request.h"
 #include "tntu/http/http_response.h"
 
+#include "tntu/html/html_node.h"
+
 namespace tntu {
     api::api(credentials cr) 
         : auth_api_(cr, http_client_) {}
@@ -39,6 +41,8 @@ namespace tntu {
 
         if(response.status_code == 200)
             std::cout << "Logged successfully!" << std::endl;
+        html_node node(response.body);
+        std::cout << node.find("#header-main-logout-username").get_text() << '\n';
 
         return 0;
     }
