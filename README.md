@@ -14,5 +14,5 @@ cmake --build  build
 ```
 export TNTU_USERNAME=YOUR_ACTUAL_USERNAME
 export TNTU_PASSWORD=YOUR_ACTUAL_PASSWORD
-./build/tntu-tui
+./build/tntu_tui
 ```

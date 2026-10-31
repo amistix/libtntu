@@ -1,78 +1,68 @@
-#include <format>
+#include "auth.h"
+
+#include <expected>
 #include <string>
+#include <utility>
 
-#include "tntu/auth.h"
-#include "tntu/auth_status.h"
-
-#include "tntu/http/http_request.h"
-#include "tntu/http/http_response.h"
+#include "http_client.h"
+#include "http_request.h"
+#include "http_response.h"
+#include "tntu/credentials.h"
+#include "tntu/error.h"
 
 namespace tntu {
-    auth::auth(credentials cr, http_client& client) 
-        : http_client_(client), credentials_(cr) {}
+    auth::auth(credentials cr, http_client& client)
+        : http_client_(client), credentials_(std::move(cr)) {}
 
     auth::~auth() = default;
 
-    auth_status auth::login() {
+    std::expected<void, error> auth::login() {
         http_client_.set_redirect(false);
 
-        http_client_.send({
-            .method = http_method::get,
-            .path = "/login.php",
-            .body = ""
-        });
+        http_client_.send({.method = http_method::get, .path = "/login.php"});
 
-        http_response response = http_client_.send({
-            .method = http_method::post,
-            .path = "/login.php",
-            .body = std::format(
-                "form_login_action=true&"
-                "form_course_id=0&"
-                "form_password_hidden=&"
-                "form_hash_password=&"
-                "form_password_ldap=&"
-                "form_login={}&"
-                "form_password={}&"
-                "submit=Login",
-                credentials_.name,
-                credentials_.password
-            )
-        });
-
+        http_response response =
+            http_client_.send({.method = http_method::post,
+                               .path = "/login.php",
+                               .form = {{"form_login_action", "true"},
+                                        {"form_course_id", "0"},
+                                        {"form_password_hidden", ""},
+                                        {"form_hash_password", ""},
+                                        {"form_password_ldap", ""},
+                                        {"form_login", credentials_.name},
+                                        {"form_password", credentials_.password},
+                                        {"submit", "Login"}}});
 
         auto it = response.header.find("location");
         if (it == response.header.end())
-            return auth_status::invalid_credentials;
+            return std::unexpected<error>({.code = error_code::invalid_credentials,
+                                           .message = "Invalid login/password combination"});
 
         std::string location = it->second;
         if (location == "login.php")
-            return auth_status::already_logged_in;
+            return std::unexpected<error>(
+                {.code = error_code::connection_failure,
+                 .message = "You have already entered from another computer/device or browser"});
 
         if (location != "bounce.php?course=0")
-            return auth_status::unknown_error;
+            return std::unexpected<error>({.code = error_code::connection_failure,
+                                           .message = "You haven't been redirected!"});
 
         http_client_.set_redirect(true);
 
-        http_client_.send({
-            .method = http_method::get,
-            .path = "/bounce.php?course=0.php",
-            .body = ""
-        });
+        http_client_.send({.method = http_method::get, .path = "/bounce.php?course=0.php"});
 
-        return auth_status::success;
-
+        return {};
     }
 
-    auth_status auth::logout() {
-        auto response = http_client_.send({
-            .method = http_method::get,
-            .path = "/logout.php",
-            .body = ""
-        });
+    std::expected<void, error> auth::logout() {
+        auto response = http_client_.send({.method = http_method::get, .path = "/logout.php"});
 
         if (response.status_code != 200)
-            return auth_status::unknown_error;
+            return std::unexpected<error>(
+                {.code = error_code::bad_http_status,
+                 .message = "You received wrong status code during logout"});
 
-        return auth_status::success;
+        return {};
     }
-}
+} // namespace tntu

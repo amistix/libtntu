@@ -1,18 +1,21 @@
 #pragma once
-#include "http/http_client.h"
-#include "auth.h"
+#include <expected>
+#include <memory>
+
 #include "credentials.h"
+#include "error.h"
 
 namespace tntu {
     class api {
     public:
-        api(credentials cr);
+        explicit api(const credentials& cr);
         ~api();
 
-        int login();
-        int logout();
+        std::expected<void, error> login();
+        std::expected<void, error> logout();
+
     private:
-        http_client http_client_{"https://dl.tntu.edu.ua"};
-        auth auth_api_;
+        struct impl;
+        std::unique_ptr<impl> pimpl_;
     };
-}
+} // namespace tntu
