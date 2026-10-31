@@ -3,6 +3,8 @@
 #include <cstdlib>
 #include <iostream>
 
+#include "tntu/credentials.h"
+
 int main() {
 
     const char* username = std::getenv("TNTU_USERNAME");

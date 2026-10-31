@@ -9,6 +9,8 @@
 #include <string>
 #include <utility>
 
+#include "cpr/response.h"
+#include "http_request.h"
 #include "http_response.h"
 
 namespace tntu {

@@ -8,7 +8,7 @@
 namespace tntu {
     class api {
     public:
-        explicit api(credentials cr);
+        explicit api(const credentials& cr);
         ~api();
 
         std::expected<void, error> login();

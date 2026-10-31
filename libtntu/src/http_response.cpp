@@ -1,6 +1,8 @@
 #include "http_response.h"
 
 #include <algorithm>
+#include <cctype>
+#include <string>
 
 namespace tntu {
     bool case_insensitive_compare::operator()(const std::string& a,

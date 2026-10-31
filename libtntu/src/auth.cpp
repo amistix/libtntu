@@ -4,8 +4,10 @@
 #include <string>
 #include <utility>
 
+#include "http_client.h"
 #include "http_request.h"
 #include "http_response.h"
+#include "tntu/credentials.h"
 #include "tntu/error.h"
 
 namespace tntu {

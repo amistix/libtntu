@@ -3,6 +3,7 @@
 #include <expected>
 #include <iostream>
 #include <memory>
+#include <utility>
 
 #include "auth.h"
 #include "html_node.h"
@@ -20,7 +21,7 @@ namespace tntu {
         auth auth_api;
     };
 
-    api::api(credentials cr) : pimpl_(std::make_unique<impl>(cr)) {}
+    api::api(const credentials& cr) : pimpl_(std::make_unique<impl>(cr)) {}
 
     api::~api() = default;
 
