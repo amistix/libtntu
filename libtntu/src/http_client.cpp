@@ -1,4 +1,4 @@
-#include "tntu/http/http_client.h"
+#include "http_client.h"
 
 #include <cpr/cprtypes.h>
 #include <cpr/session.h>
@@ -7,9 +7,9 @@
 #include <string>
 #include <utility>
 
-#include "cpr/body.h"
-#include "cpr/payload.h"
-#include "tntu/http/http_response.h"
+#include <cpr/body.h>
+#include <cpr/payload.h>
+#include "http_response.h"
 
 namespace tntu {
 

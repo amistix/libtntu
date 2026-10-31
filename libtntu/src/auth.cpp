@@ -1,11 +1,11 @@
-#include "tntu/auth.h"
+#include "auth.h"
 
 #include <string>
 #include <utility>
 
-#include "tntu/auth_status.h"
-#include "tntu/http/http_request.h"
-#include "tntu/http/http_response.h"
+#include "auth_status.h"
+#include "http_request.h"
+#include "http_response.h"
 
 namespace tntu {
     auth::auth(credentials cr, http_client& client)

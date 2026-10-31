@@ -1,7 +1,7 @@
 #pragma once
-#include "auth.h"
+#include "../../src/auth.h"
 #include "credentials.h"
-#include "http/http_client.h"
+#include "../../src/http_client.h"
 
 namespace tntu {
     class api {

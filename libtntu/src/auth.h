@@ -1,7 +1,7 @@
 #pragma once
 #include "auth_status.h"
-#include "credentials.h"
-#include "http/http_client.h"
+#include "tntu/credentials.h"
+#include "http_client.h"
 
 namespace tntu {
 

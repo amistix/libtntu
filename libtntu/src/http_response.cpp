@@ -1,4 +1,4 @@
-#include "tntu/http/http_response.h"
+#include "http_response.h"
 
 #include <algorithm>
 

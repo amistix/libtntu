@@ -3,11 +3,11 @@
 #include <iostream>
 #include <utility>
 
-#include "tntu/auth.h"
-#include "tntu/auth_status.h"
-#include "tntu/html/html_node.h"
-#include "tntu/http/http_request.h"
-#include "tntu/http/http_response.h"
+#include "auth.h"
+#include "auth_status.h"
+#include "html_node.h"
+#include "http_request.h"
+#include "http_response.h"
 
 namespace tntu {
     api::api(credentials cr) : auth_api_(std::move(cr), http_client_) {}

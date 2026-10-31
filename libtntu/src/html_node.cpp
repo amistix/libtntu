@@ -1,4 +1,4 @@
-#include "tntu/html/html_node.h"
+#include "html_node.h"
 
 #include <HtmlParser/Parser.hpp>
 #include <HtmlParser/Query.hpp>
