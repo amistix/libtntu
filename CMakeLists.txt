@@ -1,4 +1,8 @@
 cmake_minimum_required(VERSION 3.5)
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
 project(tntu_tui)
 add_executable(tntu_tui
     ${CMAKE_SOURCE_DIR}/tui/src/main.cpp

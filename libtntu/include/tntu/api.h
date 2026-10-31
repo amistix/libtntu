@@ -1,7 +1,10 @@
 #pragma once
+#include <expected>
+
 #include "../../src/auth.h"
-#include "credentials.h"
 #include "../../src/http_client.h"
+#include "credentials.h"
+#include "error.h"
 
 namespace tntu {
     class api {
@@ -9,8 +12,8 @@ namespace tntu {
         explicit api(credentials cr);
         ~api();
 
-        int login();
-        int logout();
+        std::expected<void, error> login();
+        std::expected<void, error> logout();
 
     private:
         http_client http_client_{"https://dl.tntu.edu.ua"};
