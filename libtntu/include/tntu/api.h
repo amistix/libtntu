@@ -6,7 +6,7 @@
 namespace tntu {
     class api {
     public:
-        api(credentials cr);
+        explicit api(credentials cr);
         ~api();
 
         int login();

@@ -1,0 +1,18 @@
+Checks: >
+  -*,
+  readability-identifier-naming,
+  readability-make-member-function-const,
+  google-explicit-constructor,
+  performance-unnecessary-value-param,
+  performance-avoid-endl,
+  modernize-use-equals-default,
+  misc-include-cleaner
+
+HeaderFilterRegex: '(libtntu/(include|src)|tui)'
+CheckOptions:
+  readability-identifier-naming.NamespaceCase: lower_case
+  readability-identifier-naming.ClassCase: lower_case
+  readability-identifier-naming.StructCase: lower_case
+  readability-identifier-naming.FunctionCase: lower_case
+  readability-identifier-naming.VariableCase: lower_case
+  readability-identifier-naming.PrivateMemberSuffix: '_'

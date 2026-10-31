@@ -4,10 +4,11 @@
 #include <HtmlParser/Query.hpp>
 
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace tntu {
-    html_node::html_node(std::string html) : html_(html) {}
+    html_node::html_node(std::string html) : html_(std::move(html)) {}
 
     html_node::~html_node() = default;
 
@@ -18,7 +19,7 @@ namespace tntu {
         return document.Root()->GetTextContent();
     }
 
-    html_node html_node::find(std::string selector) {
+    html_node html_node::find(const std::string& selector) {
         HtmlParser::Parser parser;
         auto dom = parser.Parse(html_);
 
@@ -32,7 +33,7 @@ namespace tntu {
         return html_node("");
     }
 
-    std::vector<html_node> html_node::find_all(std::string selector) {
+    std::vector<html_node> html_node::find_all(const std::string& selector) {
         HtmlParser::Parser parser;
         auto dom = parser.Parse(html_);
 

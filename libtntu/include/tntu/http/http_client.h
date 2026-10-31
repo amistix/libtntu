@@ -9,7 +9,7 @@ namespace tntu {
 
     class http_client {
     public:
-        http_client(std::string base_url);
+        explicit http_client(std::string base_url);
         ~http_client();
 
         http_response send(const http_request& request);

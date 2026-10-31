@@ -1,13 +1,15 @@
 #include "tntu/auth.h"
 
 #include <string>
+#include <utility>
 
 #include "tntu/auth_status.h"
 #include "tntu/http/http_request.h"
 #include "tntu/http/http_response.h"
 
 namespace tntu {
-    auth::auth(credentials cr, http_client& client) : http_client_(client), credentials_(cr) {}
+    auth::auth(credentials cr, http_client& client)
+        : http_client_(client), credentials_(std::move(cr)) {}
 
     auth::~auth() = default;
 

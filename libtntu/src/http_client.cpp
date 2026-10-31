@@ -5,6 +5,7 @@
 
 #include <memory>
 #include <string>
+#include <utility>
 
 #include "cpr/payload.h"
 #include "tntu/http/http_response.h"
@@ -18,7 +19,7 @@ namespace tntu {
 
     http_client::http_client(std::string base_url) : pimpl_(std::make_unique<impl>()) {
 
-        pimpl_->base_url = base_url;
+        pimpl_->base_url = std::move(base_url);
     }
 
     http_client::~http_client() = default;
