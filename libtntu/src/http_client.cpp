@@ -7,6 +7,7 @@
 #include <string>
 #include <utility>
 
+#include "cpr/body.h"
 #include "cpr/payload.h"
 #include "tntu/http/http_response.h"
 
@@ -34,10 +35,11 @@ namespace tntu {
         if (!request.form.empty()) {
             cpr::Payload payload{};
 
-            for (const auto& [key, value] : request.form) {
+            for (const auto& [key, value] : request.form)
                 payload.Add(cpr::Pair{key, value});
-            }
             pimpl_->session.SetPayload(payload);
+        } else {
+            pimpl_->session.SetBody(cpr::Body{""});
         }
 
         cpr::Response response;
