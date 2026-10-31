@@ -8,7 +8,7 @@ Checks: >
   modernize-use-equals-default,
   misc-include-cleaner
 
-HeaderFilterRegex: '(libtntu/(include|src)|tui)'
+HeaderFilterRegex: '.*/(libtntu/(include|src)|tui/src)/.*'
 CheckOptions:
   readability-identifier-naming.NamespaceCase: lower_case
   readability-identifier-naming.ClassCase: lower_case
