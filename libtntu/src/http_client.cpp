@@ -11,27 +11,27 @@
 namespace tntu {
 
     struct http_client::impl {
-        std::string base_url_;
-        cpr::Session session_;
+        std::string base_url;
+        cpr::Session session;
     };
 
     http_client::http_client(std::string base_url) 
-        : pimpl(std::make_unique<impl>()) {
+        : pimpl_(std::make_unique<impl>()) {
         
-        pimpl->base_url_ = base_url;
+        pimpl_->base_url = base_url;
     }
 
     http_client::~http_client() = default;
 
     void http_client::set_redirect(bool enabled) {
-        pimpl->session_.SetRedirect(
+        pimpl_->session.SetRedirect(
             cpr::Redirect{enabled ? 10L : 0L}
         );
     }
 
     http_response http_client::send(const http_request& request) {
-        pimpl->session_.SetUrl(
-            cpr::Url{pimpl->base_url_ + request.path}
+        pimpl_->session.SetUrl(
+            cpr::Url{pimpl_->base_url + request.path}
         );
 
         if (!request.form.empty()) {
@@ -40,29 +40,29 @@ namespace tntu {
             for (const auto& [key, value] : request.form) {
                 payload.Add(cpr::Pair{key, value});
             }
-            pimpl->session_.SetPayload(payload);
+            pimpl_->session.SetPayload(payload);
         }
 
         cpr::Response response;
         switch (request.method) {
             case http_method::get:
-                response = pimpl->session_.Get();
+                response = pimpl_->session.Get();
                 break;
 
             case http_method::post:
-                response = pimpl->session_.Post();
+                response = pimpl_->session.Post();
                 break;
 
             case http_method::put:
-                response = pimpl->session_.Put();
+                response = pimpl_->session.Put();
                 break;
 
             case http_method::patch:
-                response = pimpl->session_.Patch();
+                response = pimpl_->session.Patch();
                 break;
 
             case http_method::del:
-                response = pimpl->session_.Delete();
+                response = pimpl_->session.Delete();
                 break;
         }
         cpr::Header header = response.header;

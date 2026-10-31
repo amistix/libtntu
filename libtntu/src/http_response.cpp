@@ -1,4 +1,5 @@
 #include "tntu/http/http_response.h"
+#include <algorithm>
 
 namespace tntu {
     bool case_insensitive_compare::operator()(const std::string& a, const std::string& b) const noexcept {
