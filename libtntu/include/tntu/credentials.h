@@ -7,4 +7,4 @@ namespace tntu {
         std::string password;
     };
 
-}
+} // namespace tntu

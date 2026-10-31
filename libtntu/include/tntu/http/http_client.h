@@ -20,4 +20,4 @@ namespace tntu {
         std::unique_ptr<impl> pimpl_;
     };
 
-}
+} // namespace tntu

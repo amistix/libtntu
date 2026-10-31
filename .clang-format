@@ -1,0 +1,14 @@
+BasedOnStyle: LLVM
+IndentWidth: 4
+NamespaceIndentation: All
+AccessModifierOffset: -4
+PointerAlignment: Left
+ColumnLimit: 100
+IncludeBlocks: Regroup
+IncludeCategories:
+  - Regex: '^<tntu/'
+    Priority: 2
+  - Regex: '^<.*\.(h|hpp)>'
+    Priority: 3
+  - Regex: '^<[a-z_]+>'
+    Priority: 4

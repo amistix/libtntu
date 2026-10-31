@@ -1,4 +1,5 @@
 #include <tntu/api.h>
+
 #include <cstdlib>
 #include <iostream>
 
@@ -12,10 +13,7 @@ int main() {
         return 1;
     }
 
-    tntu::credentials creds {
-        .name = username,
-        .password = password
-    };
+    tntu::credentials creds{.name = username, .password = password};
 
     tntu::api api(creds);
 

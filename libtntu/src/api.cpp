@@ -1,18 +1,15 @@
-#include <iostream>
-
 #include "tntu/api.h"
+
+#include <iostream>
 
 #include "tntu/auth.h"
 #include "tntu/auth_status.h"
-
+#include "tntu/html/html_node.h"
 #include "tntu/http/http_request.h"
 #include "tntu/http/http_response.h"
 
-#include "tntu/html/html_node.h"
-
 namespace tntu {
-    api::api(credentials cr) 
-        : auth_api_(cr, http_client_) {}
+    api::api(credentials cr) : auth_api_(cr, http_client_) {}
 
     api::~api() = default;
 
@@ -33,12 +30,9 @@ namespace tntu {
             return 1;
         }
 
-        auto response = http_client_.send({
-            .method = http_method::get,
-            .path = "/index.php"
-        });
+        auto response = http_client_.send({.method = http_method::get, .path = "/index.php"});
 
-        if(response.status_code == 200)
+        if (response.status_code == 200)
             std::cout << "Logged successfully!" << std::endl;
         html_node node(response.body);
         std::cout << node.find("#header-main-logout-username").get_text() << '\n';
@@ -50,4 +44,4 @@ namespace tntu {
         auth_api_.logout();
         return 0;
     }
-}
+} // namespace tntu

@@ -1,6 +1,6 @@
 #pragma once
-#include <string>
 #include <map>
+#include <string>
 
 namespace tntu {
     struct case_insensitive_compare {
@@ -14,4 +14,4 @@ namespace tntu {
         http_header header;
     };
 
-}
+} // namespace tntu

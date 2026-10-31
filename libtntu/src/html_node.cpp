@@ -1,24 +1,21 @@
-#include <string>
+#include "tntu/html/html_node.h"
 
 #include <HtmlParser/Parser.hpp>
 #include <HtmlParser/Query.hpp>
+
+#include <string>
 #include <vector>
 
-#include "tntu/html/html_node.h"
-
 namespace tntu {
-    html_node::html_node(std::string html) 
-        : html_(html) {}
+    html_node::html_node(std::string html) : html_(html) {}
 
     html_node::~html_node() = default;
 
-    std::string html_node::get_html() {
-        return html_;    
-    }
+    std::string html_node::get_html() { return html_; }
 
     std::string html_node::get_text() {
         auto document = HtmlParser::Parse(html_);
-        return document.Root()->GetTextContent();    
+        return document.Root()->GetTextContent();
     }
 
     html_node html_node::find(std::string selector) {
@@ -45,11 +42,11 @@ namespace tntu {
 
         if (!elements.empty()) {
             std::vector<html_node> nodes;
-            for (auto element: elements) {
+            for (auto element : elements) {
                 nodes.push_back(html_node(element->ToHtml()));
             }
             return nodes;
         }
         return std::vector<html_node>();
     }
-}
+} // namespace tntu
