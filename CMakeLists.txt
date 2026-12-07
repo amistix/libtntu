@@ -1,22 +1,27 @@
 cmake_minimum_required(VERSION 3.5)
+
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-project(tntu_tui)
-add_executable(tntu_tui
-    ${CMAKE_SOURCE_DIR}/tui/src/main.cpp
+project(libtntu)
+
+add_library(libtntu
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/api.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/auth.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/http_client.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/http_response.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/html_node.cpp
 )
 
-set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
-
-add_subdirectory(libtntu)
-
-target_include_directories(tntu_tui
+target_include_directories(libtntu
     PRIVATE
-        ${CMAKE_SOURCE_DIR}/libtntu/include
+        ${CMAKE_CURRENT_SOURCE_DIR}/include
+        ${CMAKE_CURRENT_SOURCE_DIR}/third_party/cpr/include
 )
-target_link_libraries(tntu_tui 
-    PRIVATE
-        libtntu
-)
+
+add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/third_party/cpr)
+add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/third_party/HtmlParser)
+
+target_link_libraries(libtntu PRIVATE HtmlParser::HtmlParser)
+target_link_libraries(libtntu PRIVATE cpr::cpr)
