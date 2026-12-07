@@ -18,6 +18,12 @@ namespace tntu {
         auto document = HtmlParser::Parse(html_);
         return document.Root()->GetTextContent();
     }
+    
+    std::string html_node::get_attribute(const std::string attribute) {
+        auto document = HtmlParser::Parse(html_);
+        auto element = document.Root()->SelectFirst("["+attribute+"]");
+        return element->GetAttribute(attribute);
+    }
 
     html_node html_node::find(const std::string& selector) {
         HtmlParser::Parser parser;

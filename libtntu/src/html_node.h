@@ -9,6 +9,7 @@ namespace tntu {
         ~html_node();
 
         std::string get_text();
+        std::string get_attribute(std::string attribute);
         std::string get_html();
 
         html_node find(const std::string& selector);
