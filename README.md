@@ -1,18 +1,28 @@
-# TNTU TUI
-A tui wrapper over self-written libtntu.
+# libtntu
+A C++23 library for interacting with the [TNTU distance learning platform](https://dl.tntu.edu.ua).
+
+# Requirements
+    * C++23 compiler
+    * CMake 3.20+
+    * Git
 
 # Building
+Clone the library:
+```bash
+git clone --recurse-submodules https://github.com/amistix/libtntu.git
+cd libtntu
 ```
-git clone https://github.com/amistix/tntu-tui.git
-cd tntu-tui
-mkdir build
+Build the library:
+```bash
 cmake -S . -B build
 cmake --build  build
 ```
 
 # Usage
+Include the required headers and link against libtntu in your CMake project.
+```cpp
+#include <tntu/api.h>
 ```
-export TNTU_USERNAME=YOUR_ACTUAL_USERNAME
-export TNTU_PASSWORD=YOUR_ACTUAL_PASSWORD
-./build/tntu_tui
-```
+
+# License
+The project is licensed under the GNU GPL v3.0. See LICENSE for details.
